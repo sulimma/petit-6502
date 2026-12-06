@@ -46,7 +46,7 @@ Ted Fried's [MCL65](https://github.com/MicroCoreLabs/Projects/tree/master/MCL65)
 ## How it was checked
 
 - [SingleStepTests/65x02](https://github.com/SingleStepTests/65x02): 10,000 cases per opcode, 1,510,000 in total, all passing in XSim. They cover bus cycles, next PC, registers, flags and memory.
-- [Klaus Dormann's functional test](https://github.com/Klaus2m5/6502_65C02_functional_tests) runs from a writable 64 KiB block RAM outside the CPU. The testbench waits for the success loop at `$3469`.
+- [Klaus Dormann's functional test](https://github.com/Klaus2m5/6502_65C02_functional_tests) runs from a writable 64 KiB block RAM outside the CPU. In XSim 2026.1, PETit 6502 reached the success loop at `$3469` after 96,241,377 cycles.
 
 [Run the test suites](test/README.md) · [Reproduce the implementation](doc/implementation.md)
 
