@@ -1,0 +1,10 @@
+# Downloaded test inputs and all build products
+/temp/
+.Xil/
+__pycache__/
+*.py[cod]
+*.jou
+*.log
+*.wdb
+xsim.dir/
+.vivado*

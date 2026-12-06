@@ -1,0 +1,524 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1120" width="1600" height="1120" role="img" aria-labelledby="title desc">
+<title id="title">6502 core with a dual-port distributed register file</title>
+<desc id="desc">The decoder and sequencer control a RAM32M16. R reads the source address and U reads the write address. The ALU feeds the shared write port. The program counter and address latches form the memory address. Program and data share a synchronous external memory port.</desc>
+<rect x="0" y="0" width="1600" height="1120" rx="0" fill="#fff" stroke="none" stroke-width="2.5"/>
+<text x="57" y="52" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="34" fill="#112e43" font-weight="700">PETit 6502   /   CPU datapath</text>
+<path d="M596 44 L652 44" fill="none" stroke="#224c68" stroke-width="3.5" stroke-linecap="square"/>
+<path d="M652 44 l-13 -6 l0 12 Z" fill="#224c68"/>
+<text x="665" y="51" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="20" fill="#224c68" font-weight="700">Data</text>
+<path d="M795 44 L851 44" fill="none" stroke="#007568" stroke-width="5" stroke-linecap="square"/>
+<path d="M851 44 l-13 -6 l0 12 Z" fill="#007568"/>
+<text x="864" y="51" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="20" fill="#007568" font-weight="700">Register writeback</text>
+<path d="M1123 44 L1131 44" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M1136 44 L1144 44" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M1149 44 L1157 44" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M1162 44 L1170 44" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M1175 44 L1179 44" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M1179 44 l-13 -6 l0 12 Z" fill="#a74909"/>
+<text x="1191" y="51" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="20" fill="#a74909" font-weight="700">Control</text>
+<circle cx="1357" cy="44" r="6" fill="#224c68"/>
+<text x="1371" y="51" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="20" fill="#224c68" font-weight="700">Junction</text>
+<path d="M55 80 L1545 80" fill="none" stroke="#c8d9e3" stroke-width="2" stroke-linecap="square"/>
+<rect x="105" y="123" width="275" height="96" rx="10" fill="#fff3e4" stroke="#d69355" stroke-width="2.5"/>
+<text x="242" y="163" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="24" fill="#112e43" font-weight="700">Opcode decoder</text>
+<text x="242" y="194" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="19" fill="#476579" font-weight="400">Registered control bits</text>
+<rect x="507" y="123" width="304" height="96" rx="10" fill="#fff3e4" stroke="#d69355" stroke-width="2.5"/>
+<text x="659" y="163" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="24" fill="#112e43" font-weight="700">One-hot sequencer</text>
+<text x="659" y="194" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="19" fill="#476579" font-weight="400">Bus cycles and enables</text>
+<path d="M380 171 L388 171" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M393 171 L401 171" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M406 171 L414 171" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M419 171 L427 171" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M432 171 L440 171" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M445 171 L453 171" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M458 171 L466 171" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M471 171 L479 171" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M484 171 L492 171" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M497 171 L505 171" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M507 171 l-13 -6 l0 12 Z" fill="#a74909"/>
+<text x="444" y="157" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="17" fill="#a74909" font-weight="400">opcode</text>
+<rect x="934" y="123" width="205" height="96" rx="10" fill="#eff4f9" stroke="#224c68" stroke-width="2.5"/>
+<text x="1036" y="163" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="24" fill="#112e43" font-weight="700">Status P</text>
+<text x="1036" y="194" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="20" fill="#476579" font-weight="700">N V D I Z C</text>
+<path d="M934 171 L926 171" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M921 171 L913 171" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M908 171 L900 171" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M895 171 L887 171" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M882 171 L874 171" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M869 171 L861 171" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M856 171 L848 171" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M843 171 L835 171" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M830 171 L822 171" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M817 171 L811 171" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M811 171 l13 6 l0 -12 Z" fill="#a74909"/>
+<text x="893" y="159" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="17" fill="#a74909" font-weight="400">flags</text>
+<text x="656" y="108" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="18" fill="#a74909" font-weight="700">reset_i   ·   irq_i   ·   nmi_i</text>
+<path d="M659 111 L659 119" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M659 123 l6 -13 l-12 0 Z" fill="#a74909"/>
+<path d="M507 190 L499 190" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M494 190 L486 190" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M481 190 L473 190" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M468 190 L463 190" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M463 190 L463 198" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M463 203 L463 211" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M463 216 L463 224" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M463 229 L463 237" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M463 242 L463 250" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M463 255 L463 261" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M463 261 L471 261" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M476 261 L484 261" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M489 261 L497 261" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M502 261 L510 261" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M515 261 L523 261" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M528 261 L536 261" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M541 261 L549 261" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M554 261 L562 261" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M567 261 L575 261" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M580 261 L588 261" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M593 261 L601 261" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M606 261 L614 261" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M619 261 L627 261" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M632 261 L640 261" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M645 261 L653 261" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M658 261 L666 261" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M671 261 L679 261" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M684 261 L692 261" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M697 261 L705 261" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M710 261 L718 261" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M723 261 L731 261" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M736 261 L744 261" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M749 261 L757 261" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M762 261 L770 261" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M775 261 L783 261" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M788 261 L796 261" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M801 261 L809 261" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M814 261 L822 261" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M827 261 L835 261" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M840 261 L848 261" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M853 261 L861 261" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M866 261 L874 261" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M879 261 L887 261" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M892 261 L900 261" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M905 261 L913 261" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M918 261 L926 261" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M931 261 L939 261" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M944 261 L952 261" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M957 261 L965 261" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M970 261 L978 261" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M983 261 L991 261" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M996 261 L1004 261" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M1009 261 L1017 261" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M1022 261 L1030 261" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M1035 261 L1043 261" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M1048 261 L1056 261" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M1061 261 L1069 261" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M1074 261 L1082 261" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M1087 261 L1095 261" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M1100 261 L1108 261" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M1113 261 L1121 261" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M1126 261 L1134 261" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M1139 261 L1147 261" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M1152 261 L1160 261" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M1165 261 L1173 261" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M1178 261 L1186 261" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M1191 261 L1199 261" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M1204 261 L1212 261" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<circle cx="463" cy="261" r="6" fill="#a74909"/>
+<path d="M463 261 L455 261" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M450 261 L442 261" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M437 261 L429 261" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M424 261 L416 261" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M411 261 L403 261" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M398 261 L390 261" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M385 261 L377 261" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M372 261 L364 261" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M359 261 L351 261" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M346 261 L338 261" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M333 261 L325 261" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M320 261 L312 261" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M307 261 L299 261" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M294 261 L286 261" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M281 261 L273 261" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M268 261 L260 261" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M255 261 L247 261" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M242 261 L234 261" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M229 261 L221 261" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M216 261 L208 261" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M203 261 L195 261" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M190 261 L182 261" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M177 261 L169 261" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M164 261 L156 261" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M151 261 L146 261" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<circle cx="146" cy="261" r="6" fill="#a74909"/>
+<path d="M146 261 L146 269" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M146 274 L146 282" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M146 287 L146 295" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M146 300 L146 308" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M146 313 L146 321" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M146 326 L146 330" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M146 330 l6 -13 l-12 0 Z" fill="#a74909"/>
+<text x="156" y="302" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="19" fill="#a74909" font-weight="700">RA</text>
+<circle cx="246" cy="261" r="6" fill="#a74909"/>
+<path d="M246 261 L246 269" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M246 274 L246 282" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M246 287 L246 295" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M246 300 L246 308" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M246 313 L246 321" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M246 326 L246 330" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M246 330 l6 -13 l-12 0 Z" fill="#a74909"/>
+<text x="256" y="302" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="19" fill="#a74909" font-weight="700">WA</text>
+<circle cx="346" cy="261" r="6" fill="#a74909"/>
+<path d="M346 261 L346 269" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M346 274 L346 282" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M346 287 L346 295" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M346 300 L346 308" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M346 313 L346 321" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M346 326 L346 330" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M346 330 l6 -13 l-12 0 Z" fill="#a74909"/>
+<text x="356" y="302" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="19" fill="#a74909" font-weight="700">WE</text>
+<circle cx="595" cy="261" r="6" fill="#a74909"/>
+<path d="M595 261 L595 269" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M595 274 L595 282" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M595 287 L595 295" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M595 300 L595 308" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M595 313 L595 321" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M595 326 L595 334" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M595 339 L595 340" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M595 340 l6 -13 l-12 0 Z" fill="#a74909"/>
+<path d="M542 261 L542 269" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M542 274 L550 274" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M555 274 L563 274" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M568 274 L576 274" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M581 274 L589 274" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M594 274 L602 274" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M607 274 L615 274" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M620 274 L628 274" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M633 274 L641 274" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M646 274 L654 274" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M659 274 L667 274" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M672 274 L680 274" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M685 274 L692 274" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M692 274 L692 282" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M692 287 L692 295" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M692 300 L692 308" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M692 313 L692 321" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M692 326 L692 334" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M692 339 L692 347" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M692 352 L692 360" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M692 365 L692 373" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M692 378 L692 386" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M692 391 L692 399" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M692 404 L692 412" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M692 417 L692 425" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M692 430 L692 438" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M692 443 L692 451" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M692 456 L692 464" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M692 469 L692 475" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M692 475 L684 475" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M679 475 L671 475" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M666 475 L658 475" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M653 475 L645 475" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M640 475 L632 475" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M627 475 L619 475" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M614 475 L611 475" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M611 475 L611 483" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M611 488 L611 496" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M611 501 L611 509" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M611 514 L611 522" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M611 527 l6 -13 l-12 0 Z" fill="#a74909"/>
+<circle cx="542" cy="261" r="6" fill="#a74909"/>
+<circle cx="843" cy="261" r="6" fill="#a74909"/>
+<path d="M843 261 L843 269" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M843 274 L843 282" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M843 287 L843 295" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M843 300 L843 308" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M843 313 L843 321" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M843 326 L843 334" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M843 339 L843 347" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M843 352 L843 360" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M843 365 L843 373" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M843 376 l6 -13 l-12 0 Z" fill="#a74909"/>
+<path d="M1214 261 L1214 269" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M1214 274 L1214 282" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M1214 287 L1214 295" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M1214 300 L1214 308" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M1214 313 L1214 321" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M1214 324 l6 -13 l-12 0 Z" fill="#a74909"/>
+<text x="692" y="248" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="18" fill="#a74909" font-weight="700">Operand and ALU control</text>
+<text x="1132" y="248" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="18" fill="#a74909" font-weight="700">write_sel</text>
+<path d="M811 141 L819 141" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M824 141 L832 141" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M837 141 L845 141" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M846 141 L846 133" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M846 128 L846 120" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M846 115 L846 107" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M846 102 L846 97" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M846 97 L854 97" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M859 97 L867 97" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M872 97 L880 97" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M885 97 L893 97" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M898 97 L906 97" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M911 97 L919 97" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M924 97 L932 97" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M937 97 L945 97" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M950 97 L958 97" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M963 97 L971 97" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M976 97 L984 97" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M989 97 L997 97" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M1002 97 L1010 97" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M1015 97 L1023 97" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M1028 97 L1036 97" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M1041 97 L1049 97" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M1054 97 L1062 97" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M1067 97 L1075 97" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M1080 97 L1088 97" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M1093 97 L1101 97" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M1106 97 L1114 97" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M1119 97 L1127 97" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M1132 97 L1140 97" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M1145 97 L1153 97" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M1158 97 L1166 97" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M1171 97 L1179 97" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M1184 97 L1192 97" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M1197 97 L1205 97" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M1210 97 L1218 97" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M1223 97 L1231 97" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M1236 97 L1244 97" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M1249 97 L1257 97" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M1262 97 L1270 97" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M1275 97 L1283 97" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M1288 97 L1296 97" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M1301 97 L1309 97" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M1314 97 L1322 97" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M1327 97 L1335 97" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M1340 97 L1348 97" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M1353 97 L1361 97" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M1366 97 L1368 97" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M1368 97 L1368 105" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M1368 110 L1368 118" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M1368 123 L1368 131" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M1368 136 L1368 144" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M1368 149 L1368 157" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M1368 162 L1368 170" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M1368 175 L1368 183" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M1368 188 L1368 196" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M1368 201 L1368 209" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M1368 214 L1368 222" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M1368 227 L1368 235" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M1368 240 L1368 248" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M1368 253 L1368 261" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M1368 266 L1368 274" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M1368 279 L1368 287" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M1368 292 L1368 300" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M1368 305 L1368 313" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M1368 318 L1368 326" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M1368 331 L1368 339" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M1368 340 L1376 340" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M1381 340 L1389 340" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M1394 340 L1402 340" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M1402 340 l-13 -6 l0 12 Z" fill="#a74909"/>
+<text x="1345" y="162" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="20" fill="#a74909" font-weight="700">write_o</text>
+<text x="1345" y="189" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="20" fill="#a74909" font-weight="700">sync_o</text>
+<rect x="74" y="330" width="326" height="314" rx="10" fill="#e7f6f1" stroke="#007568" stroke-width="2.5"/>
+<text x="237" y="373" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="24" fill="#007568" font-weight="700">Dual-port register file</text>
+<text x="237" y="405" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="19" fill="#476579" font-weight="400">RAM32M16  ·  8 LUTRAMs</text>
+<rect x="103" y="428" width="80" height="52" rx="5" fill="#fff" stroke="#b0d7cb" stroke-width="2.5"/>
+<text x="117" y="460" text-anchor="middle" font-family="Consolas, monospace" font-size="16" fill="#476579" font-weight="400">0</text>
+<text x="153" y="462" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="23" fill="#007568" font-weight="700">A</text>
+<rect x="197" y="428" width="80" height="52" rx="5" fill="#fff" stroke="#b0d7cb" stroke-width="2.5"/>
+<text x="211" y="460" text-anchor="middle" font-family="Consolas, monospace" font-size="16" fill="#476579" font-weight="400">1</text>
+<text x="247" y="462" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="23" fill="#007568" font-weight="700">S</text>
+<rect x="291" y="428" width="80" height="52" rx="5" fill="#fff" stroke="#b0d7cb" stroke-width="2.5"/>
+<text x="305" y="460" text-anchor="middle" font-family="Consolas, monospace" font-size="16" fill="#476579" font-weight="400">2</text>
+<text x="341" y="462" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="23" fill="#007568" font-weight="700">Y</text>
+<rect x="103" y="491" width="80" height="52" rx="5" fill="#fff" stroke="#b0d7cb" stroke-width="2.5"/>
+<text x="117" y="523" text-anchor="middle" font-family="Consolas, monospace" font-size="16" fill="#476579" font-weight="400">3</text>
+<text x="153" y="525" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="23" fill="#007568" font-weight="700">X</text>
+<rect x="197" y="491" width="80" height="52" rx="5" fill="#fff" stroke="#b0d7cb" stroke-width="2.5"/>
+<text x="211" y="523" text-anchor="middle" font-family="Consolas, monospace" font-size="16" fill="#476579" font-weight="400">4</text>
+<text x="247" y="525" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="23" fill="#007568" font-weight="700">QH</text>
+<rect x="291" y="491" width="80" height="52" rx="5" fill="#fff" stroke="#b0d7cb" stroke-width="2.5"/>
+<text x="305" y="523" text-anchor="middle" font-family="Consolas, monospace" font-size="16" fill="#476579" font-weight="400">5</text>
+<text x="341" y="525" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="23" fill="#007568" font-weight="700">T</text>
+<text x="237" y="580" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="21" fill="#224c68" font-weight="700">R reads RA</text>
+<text x="237" y="611" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="20" fill="#224c68" font-weight="700">U reads WA before write</text>
+<rect x="1402" y="302" width="159" height="660" rx="10" fill="#f0f4f8" stroke="#7893a7" stroke-width="2.5"/>
+<text x="1482" y="415" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="23" fill="#224c68" font-weight="700">External</text>
+<text x="1482" y="446" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="23" fill="#224c68" font-weight="700">memory</text>
+<text x="1482" y="545" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="19" fill="#476579" font-weight="400">One port</text>
+<text x="1482" y="581" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="20" fill="#224c68" font-weight="700">1-cycle</text>
+<text x="1482" y="608" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="20" fill="#224c68" font-weight="700">read</text>
+<text x="1482" y="635" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="20" fill="#224c68" font-weight="700">latency</text>
+<text x="1482" y="806" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="20" fill="#476579" font-weight="400">Code</text>
+<text x="1482" y="835" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="20" fill="#476579" font-weight="400">and data</text>
+<path d="M542 326 l106 29 v95 l-106 29 Z" stroke="#224c68" stroke-width="2.5" fill="#eaf2f9"/>
+<text x="595.0" y="410.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="22" fill="#112e43" font-weight="700">Y</text>
+<path d="M542 508 l106 29 v97 l-106 29 Z" stroke="#224c68" stroke-width="2.5" fill="#eaf2f9"/>
+<text x="595.0" y="593.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="22" fill="#112e43" font-weight="700">X</text>
+<path d="M1145 310 l138 29 v178 l-138 29 Z" stroke="#224c68" stroke-width="2.5" fill="#eaf2f9"/>
+<text x="1214.0" y="423.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="22" fill="#112e43" font-weight="700">Write</text>
+<text x="1214.0" y="449.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="22" fill="#112e43" font-weight="700">data</text>
+<path d="M747 351 L952 405 V580 L747 635 V542 L789 493 L747 444 Z" fill="#e7f6f1" stroke="#007568" stroke-width="3"/>
+<text x="862" y="459" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="30" fill="#007568" font-weight="700">ALU</text>
+<text x="862" y="495" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="20" fill="#112e43" font-weight="700">CARRY8</text>
+<text x="862" y="527" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="18" fill="#476579" font-weight="400">BCD · shifts</text>
+<path d="M648 402 L747 402" fill="none" stroke="#fff" stroke-width="11.5" stroke-linecap="square"/>
+<path d="M648 402 L747 402" fill="none" stroke="#224c68" stroke-width="3.5" stroke-linecap="square"/>
+<path d="M747 402 l-13 -6 l0 12 Z" fill="#224c68"/>
+<path d="M648 585 L747 585" fill="none" stroke="#224c68" stroke-width="3.5" stroke-linecap="square"/>
+<path d="M747 585 l-13 -6 l0 12 Z" fill="#224c68"/>
+<path d="M400 382 L542 382" fill="none" stroke="#224c68" stroke-width="3.5" stroke-linecap="square"/>
+<path d="M542 382 l-13 -6 l0 12 Z" fill="#224c68"/>
+<text x="464" y="370" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="22" fill="#224c68" font-weight="700">R</text>
+<path d="M435 382 L435 290" fill="none" stroke="#fff" stroke-width="11.5" stroke-linecap="square"/>
+<path d="M435 290 L1093 290" fill="none" stroke="#fff" stroke-width="11.5" stroke-linecap="square"/>
+<path d="M1093 290 L1093 348" fill="none" stroke="#fff" stroke-width="11.5" stroke-linecap="square"/>
+<path d="M1093 348 L1145 348" fill="none" stroke="#fff" stroke-width="11.5" stroke-linecap="square"/>
+<path d="M435 382 L435 290" fill="none" stroke="#224c68" stroke-width="3.5" stroke-linecap="square"/>
+<path d="M435 290 L1093 290" fill="none" stroke="#224c68" stroke-width="3.5" stroke-linecap="square"/>
+<path d="M1093 290 L1093 348" fill="none" stroke="#224c68" stroke-width="3.5" stroke-linecap="square"/>
+<path d="M1093 348 L1145 348" fill="none" stroke="#224c68" stroke-width="3.5" stroke-linecap="square"/>
+<path d="M1145 348 l-13 -6 l0 12 Z" fill="#224c68"/>
+<circle cx="435" cy="382" r="6" fill="#224c68"/>
+<text x="1110" y="335" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="18" fill="#224c68" font-weight="700">R</text>
+<text x="492" y="428" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="21" fill="#2265a4" font-weight="700">D</text>
+<path d="M502 421 L542 421" fill="none" stroke="#2265a4" stroke-width="3.5" stroke-linecap="square"/>
+<path d="M542 421 l-13 -6 l0 12 Z" fill="#2265a4"/>
+<text x="492" y="465" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="21" fill="#224c68" font-weight="700">QL</text>
+<path d="M502 458 L542 458" fill="none" stroke="#224c68" stroke-width="3.5" stroke-linecap="square"/>
+<path d="M542 458 l-13 -6 l0 12 Z" fill="#224c68"/>
+<path d="M400 548 L542 548" fill="none" stroke="#224c68" stroke-width="3.5" stroke-linecap="square"/>
+<path d="M542 548 l-13 -6 l0 12 Z" fill="#224c68"/>
+<text x="432" y="535" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="22" fill="#224c68" font-weight="700">U</text>
+<text x="492" y="592" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="21" fill="#224c68" font-weight="700">QL</text>
+<path d="M502 585 L542 585" fill="none" stroke="#224c68" stroke-width="3.5" stroke-linecap="square"/>
+<path d="M542 585 l-13 -6 l0 12 Z" fill="#224c68"/>
+<text x="458" y="633" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="18" fill="#224c68" font-weight="700">PCL, PCH</text>
+<path d="M507 627 L542 627" fill="none" stroke="#224c68" stroke-width="3.5" stroke-linecap="square"/>
+<path d="M542 627 l-13 -6 l0 12 Z" fill="#224c68"/>
+<text x="724" y="500" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="21" fill="#2265a4" font-weight="700">D</text>
+<path d="M734 493 L789 493" fill="none" stroke="#2265a4" stroke-width="3.5" stroke-linecap="square"/>
+<path d="M789 493 l-13 -6 l0 12 Z" fill="#2265a4"/>
+<path d="M952 439 L1000 439" fill="none" stroke="#007568" stroke-width="5" stroke-linecap="square"/>
+<path d="M1000 439 L1000 397" fill="none" stroke="#007568" stroke-width="5" stroke-linecap="square"/>
+<path d="M1000 397 L1145 397" fill="none" stroke="#007568" stroke-width="5" stroke-linecap="square"/>
+<path d="M1145 397 l-13 -6 l0 12 Z" fill="#007568"/>
+<text x="1074" y="383" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="20" fill="#007568" font-weight="700">result</text>
+<path d="M1000 439 L1000 705" fill="none" stroke="#fff" stroke-width="13" stroke-linecap="square"/>
+<path d="M1000 705 L239 705" fill="none" stroke="#fff" stroke-width="13" stroke-linecap="square"/>
+<path d="M239 705 L239 644" fill="none" stroke="#fff" stroke-width="13" stroke-linecap="square"/>
+<path d="M1000 439 L1000 705" fill="none" stroke="#007568" stroke-width="5" stroke-linecap="square"/>
+<path d="M1000 705 L239 705" fill="none" stroke="#007568" stroke-width="5" stroke-linecap="square"/>
+<path d="M239 705 L239 644" fill="none" stroke="#007568" stroke-width="5" stroke-linecap="square"/>
+<path d="M239 644 l-6 13 l12 0 Z" fill="#007568"/>
+<circle cx="1000" cy="439" r="6" fill="#007568"/>
+<text x="590" y="692" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="20" fill="#007568" font-weight="700">WD  ·  one shared 8-bit write port</text>
+<text x="1081" y="459" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="21" fill="#224c68" font-weight="700">P</text>
+<path d="M1091 452 L1145 452" fill="none" stroke="#224c68" stroke-width="3.5" stroke-linecap="square"/>
+<path d="M1145 452 l-13 -6 l0 12 Z" fill="#224c68"/>
+<text x="1099" y="514" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="21" fill="#224c68" font-weight="700">PC_DH</text>
+<path d="M1109 507 L1145 507" fill="none" stroke="#224c68" stroke-width="3.5" stroke-linecap="square"/>
+<path d="M1145 507 l-13 -6 l0 12 Z" fill="#224c68"/>
+<path d="M1283 428 L1402 428" fill="none" stroke="#224c68" stroke-width="3.5" stroke-linecap="square"/>
+<path d="M1402 428 l-13 -6 l0 12 Z" fill="#224c68"/>
+<text x="1342" y="412" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="19" fill="#224c68" font-weight="700">data_o</text>
+<path d="M915 395 L915 237" fill="none" stroke="#fff" stroke-width="11.5" stroke-linecap="square"/>
+<path d="M915 237 L970 237" fill="none" stroke="#fff" stroke-width="11.5" stroke-linecap="square"/>
+<path d="M970 237 L970 219" fill="none" stroke="#fff" stroke-width="11.5" stroke-linecap="square"/>
+<path d="M915 395 L915 237" fill="none" stroke="#224c68" stroke-width="3.5" stroke-linecap="square"/>
+<path d="M915 237 L970 237" fill="none" stroke="#224c68" stroke-width="3.5" stroke-linecap="square"/>
+<path d="M970 237 L970 219" fill="none" stroke="#224c68" stroke-width="3.5" stroke-linecap="square"/>
+<path d="M970 219 l-6 13 l12 0 Z" fill="#224c68"/>
+<text x="929" y="329" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="17" fill="#224c68" font-weight="700">NZCV</text>
+<path d="M952 561 L1015 561" fill="none" stroke="#fff" stroke-width="11.5" stroke-linecap="square"/>
+<path d="M1015 561 L1015 804" fill="none" stroke="#fff" stroke-width="11.5" stroke-linecap="square"/>
+<path d="M1015 804 L1145 804" fill="none" stroke="#fff" stroke-width="11.5" stroke-linecap="square"/>
+<path d="M952 561 L1015 561" fill="none" stroke="#224c68" stroke-width="3.5" stroke-linecap="square"/>
+<path d="M1015 561 L1015 804" fill="none" stroke="#224c68" stroke-width="3.5" stroke-linecap="square"/>
+<path d="M1015 804 L1145 804" fill="none" stroke="#224c68" stroke-width="3.5" stroke-linecap="square"/>
+<path d="M1145 804 l-13 -6 l0 12 Z" fill="#224c68"/>
+<text x="1049" y="592" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="20" fill="#224c68" font-weight="700">raw</text>
+<rect x="1145" y="730" width="138" height="216" rx="10" fill="#eaf2f9" stroke="#224c68" stroke-width="2.5"/>
+<text x="1214" y="821" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="22" fill="#112e43" font-weight="700">ADH</text>
+<text x="1214" y="854" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="22" fill="#112e43" font-weight="700">ADL</text>
+<text x="1214" y="889" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="17" fill="#476579" font-weight="400">Bus logic</text>
+<path d="M1214 652 L1214 660" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M1214 665 L1214 673" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M1214 678 L1214 686" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M1214 691 L1214 699" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M1214 704 L1214 712" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M1214 717 L1214 725" fill="none" stroke="#a74909" stroke-width="2.8"/>
+<path d="M1214 730 l6 -13 l-12 0 Z" fill="#a74909"/>
+<text x="1214" y="633" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="19" fill="#a74909" font-weight="700">Bus enables</text>
+<path d="M1283 838 L1402 838" fill="none" stroke="#224c68" stroke-width="3.5" stroke-linecap="square"/>
+<path d="M1402 838 l-13 -6 l0 12 Z" fill="#224c68"/>
+<text x="1343" y="822" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="19" fill="#224c68" font-weight="700">addr_o</text>
+<text x="1350" y="866" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="17" fill="#476579" font-weight="400">16 bits</text>
+<text x="1081" y="760" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="18" fill="#224c68" font-weight="700">D, QL, U</text>
+<path d="M1120 754 L1145 754" fill="none" stroke="#224c68" stroke-width="3.5" stroke-linecap="square"/>
+<path d="M1145 754 l-13 -6 l0 12 Z" fill="#224c68"/>
+<text x="1082" y="902" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="21" fill="#224c68" font-weight="700">Vectors</text>
+<path d="M1092 895 L1145 895" fill="none" stroke="#224c68" stroke-width="3.5" stroke-linecap="square"/>
+<path d="M1145 895 l-13 -6 l0 12 Z" fill="#224c68"/>
+<rect x="78" y="796" width="234" height="84" rx="10" fill="#eff4f9" stroke="#224c68" stroke-width="2.5"/>
+<text x="195" y="831" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="24" fill="#112e43" font-weight="700">QL</text>
+<text x="195" y="860" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="19" fill="#476579" font-weight="400">Low address latch</text>
+<rect x="78" y="913" width="234" height="84" rx="10" fill="#eff4f9" stroke="#224c68" stroke-width="2.5"/>
+<text x="195" y="948" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="22" fill="#112e43" font-weight="700">Previous ADH</text>
+<text x="195" y="977" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="19" fill="#476579" font-weight="400">Repeat page</text>
+<rect x="492" y="798" width="377" height="127" rx="10" fill="#eff4f9" stroke="#224c68" stroke-width="2.5"/>
+<text x="680" y="838" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="24" fill="#112e43" font-weight="700">Program counter</text>
+<text x="680" y="871" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="20" fill="#476579" font-weight="400">PCL + PCH  ·  2 × CARRY8</text>
+<text x="680" y="902" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="18" fill="#224c68" font-weight="400">PC_DH also drives stack writes</text>
+<path d="M312 838 L492 838" fill="none" stroke="#224c68" stroke-width="3.5" stroke-linecap="square"/>
+<path d="M492 838 l-13 -6 l0 12 Z" fill="#224c68"/>
+<text x="395" y="825" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="19" fill="#224c68" font-weight="700">QL</text>
+<path d="M869 853 L1145 853" fill="none" stroke="#224c68" stroke-width="3.5" stroke-linecap="square"/>
+<path d="M1145 853 l-13 -6 l0 12 Z" fill="#224c68"/>
+<text x="978" y="839" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="20" fill="#224c68" font-weight="700">PC_D [15:0]</text>
+<path d="M1015 778 L194 778" fill="none" stroke="#224c68" stroke-width="3.5" stroke-linecap="square"/>
+<path d="M194 778 L194 796" fill="none" stroke="#224c68" stroke-width="3.5" stroke-linecap="square"/>
+<path d="M194 796 l6 -13 l-12 0 Z" fill="#224c68"/>
+<circle cx="1015" cy="778" r="6" fill="#224c68"/>
+<path d="M806 778 L806 798" fill="none" stroke="#224c68" stroke-width="3.5" stroke-linecap="square"/>
+<path d="M806 798 l6 -13 l-12 0 Z" fill="#224c68"/>
+<circle cx="806" cy="778" r="6" fill="#224c68"/>
+<text x="489" y="766" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="19" fill="#224c68" font-weight="700">Raw sum</text>
+<path d="M1298 838 L1298 1012" fill="none" stroke="#224c68" stroke-width="3.5" stroke-linecap="square"/>
+<path d="M1298 1012 L352 1012" fill="none" stroke="#224c68" stroke-width="3.5" stroke-linecap="square"/>
+<path d="M352 1012 L352 955" fill="none" stroke="#224c68" stroke-width="3.5" stroke-linecap="square"/>
+<path d="M352 955 L312 955" fill="none" stroke="#224c68" stroke-width="3.5" stroke-linecap="square"/>
+<path d="M312 955 l13 6 l0 -12 Z" fill="#224c68"/>
+<circle cx="1298" cy="838" r="6" fill="#224c68"/>
+<text x="528" y="1001" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="18" fill="#476579" font-weight="700">addr_o [15:8]</text>
+<path d="M312 932 L384 932" fill="none" stroke="#224c68" stroke-width="3.5" stroke-linecap="square"/>
+<path d="M384 932 L384 968" fill="none" stroke="#224c68" stroke-width="3.5" stroke-linecap="square"/>
+<path d="M384 968 L1114 968" fill="none" stroke="#224c68" stroke-width="3.5" stroke-linecap="square"/>
+<path d="M1114 968 L1114 932" fill="none" stroke="#224c68" stroke-width="3.5" stroke-linecap="square"/>
+<path d="M1114 932 L1145 932" fill="none" stroke="#224c68" stroke-width="3.5" stroke-linecap="square"/>
+<path d="M1145 932 l-13 -6 l0 12 Z" fill="#224c68"/>
+<text x="735" y="957" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="18" fill="#224c68" font-weight="400">Previous ADH for indirect JMP and read-modify-write</text>
+<path d="M1481 962 L1481 1065" fill="none" stroke="#2265a4" stroke-width="4" stroke-linecap="square"/>
+<path d="M1481 1065 L32 1065" fill="none" stroke="#2265a4" stroke-width="4" stroke-linecap="square"/>
+<path d="M32 1065 L32 171" fill="none" stroke="#2265a4" stroke-width="4" stroke-linecap="square"/>
+<path d="M32 171 L105 171" fill="none" stroke="#2265a4" stroke-width="4" stroke-linecap="square"/>
+<path d="M105 171 l-13 -6 l0 12 Z" fill="#2265a4"/>
+<text x="819" y="1050" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="21" fill="#2265a4" font-weight="700">D  ·  data_i  ·  memory response on the next cycle</text>
+<path d="M32 838 L78 838" fill="none" stroke="#2265a4" stroke-width="3.5" stroke-linecap="square"/>
+<path d="M78 838 l-13 -6 l0 12 Z" fill="#2265a4"/>
+<circle cx="32" cy="838" r="6" fill="#2265a4"/>
+<path d="M32 895 L57 895" fill="none" stroke="#fff" stroke-width="11.5" stroke-linecap="square"/>
+<path d="M57 895 L57 1029" fill="none" stroke="#fff" stroke-width="11.5" stroke-linecap="square"/>
+<path d="M57 1029 L440 1029" fill="none" stroke="#fff" stroke-width="11.5" stroke-linecap="square"/>
+<path d="M440 1029 L440 906" fill="none" stroke="#fff" stroke-width="11.5" stroke-linecap="square"/>
+<path d="M440 906 L492 906" fill="none" stroke="#fff" stroke-width="11.5" stroke-linecap="square"/>
+<path d="M32 895 L57 895" fill="none" stroke="#2265a4" stroke-width="3.5" stroke-linecap="square"/>
+<path d="M57 895 L57 1029" fill="none" stroke="#2265a4" stroke-width="3.5" stroke-linecap="square"/>
+<path d="M57 1029 L440 1029" fill="none" stroke="#2265a4" stroke-width="3.5" stroke-linecap="square"/>
+<path d="M440 1029 L440 906" fill="none" stroke="#2265a4" stroke-width="3.5" stroke-linecap="square"/>
+<path d="M440 906 L492 906" fill="none" stroke="#2265a4" stroke-width="3.5" stroke-linecap="square"/>
+<path d="M492 906 l-13 -6 l0 12 Z" fill="#2265a4"/>
+<circle cx="32" cy="895" r="6" fill="#2265a4"/>
+<text x="458" y="896" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="18" fill="#2265a4" font-weight="700">D</text>
+<text x="801" y="1103" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="18" fill="#476579" font-weight="400">Repeated signal names denote the same net. The external memory is excluded from the CPU resource count.</text>
+</svg>
