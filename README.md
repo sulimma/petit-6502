@@ -54,4 +54,4 @@ Ted Fried's [MCL65](https://github.com/MicroCoreLabs/Projects/tree/master/MCL65)
 
 Kolja Sulimma · [kolja@cronologic.de](mailto:kolja@cronologic.de) · [Solderpad Hardware License 2.1](LICENSE) (`SHL-2.1`)
 
-Made at [cronologic](https://www.cronologic.de/), where we build time-to-digital converters and other instruments for time-critical measurements.
+Made at [cronologic](https://www.cronologic.de/), where we build time-to-digital converters and other instruments for picosecond measurements.
