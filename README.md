@@ -2,13 +2,25 @@
 
 ![PETit 6502 — a miniature PET on an FPGA, 258 LUTs and 0 BRAMs](doc/36_social.jpg)
 
+**[Try the live VHDL hardware simulator at petit.sulimma.de](https://petit.sulimma.de/)** — not a JS emulator, but the five VHDL files synthesized via GHDL + Yosys into WebAssembly and clocked edge by edge in your browser.
+
 PETit 6502 is a complete NMOS 6502 for FPGAs that leaves your block RAM alone. The name nods to the Commodore PET of 1977, and to the French *petit*. As far as I know, it is the smallest 6502 core for an FPGA: **258 LUTs, 0 BRAMs**, 108 flip-flops, about 130 MHz on an AMD Artix UltraScale+ AU10P.
 
 It is a small VHDL-2008 core you can drop into a design and mostly forget about. The CPU needs one external memory port, shared by code and data, and nothing else. That makes it a good fit for a tiny controller next to something bigger, for retro projects, or for teaching how a CPU works from the inside.
 
 ## Try it
 
-[Run PETit 6502 in your browser](https://petit.sulimma.de/) with Microsoft BASIC 1.1 or Contiki 2.7. The simulator clocks a WebAssembly model built from the five VHDL sources. You can also drop a compatible PET ROM onto the page. It stays in your browser.
+### In your browser
+
+**[Open the live simulator at petit.sulimma.de](https://petit.sulimma.de/)**
+
+The page clocks a 14 KB WebAssembly netlist compiled directly from the [five VHDL-2008 sources](rtl/) using GHDL and Yosys, with live CPU register readout, pause, and single-cycle stepping:
+
+- **Microsoft BASIC 1.1** with one-click demo snippets and interactive 40 × 25 PETSCII output.
+- **Contiki 2.7 (CTK desktop)** running a real cooperative multitasking window manager on the 258-LUT core — including **Minesweeper**, **Conway's Game of Life**, a live **6502 Hex Monitor**, integer calculator, shell (`HELP`, `PS`, `UPTIME`), and system clock.
+- **Custom PET ROMs** (experimental): drop a compatible 12–64 KiB 40-column PET ROM onto the page. Everything runs locally in your browser.
+
+### Locally with Vivado
 
 You need Python 3.8+ and Vivado 2026.1. From the repository root:
 
