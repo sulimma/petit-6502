@@ -51,7 +51,7 @@ A word of warning: all this optimizing has made the source particularly ugly. I 
 
 ## Where it comes from
 
-In 1998 I worked with Dave Patterson and John Wawrzynek at UC Berkeley on FPGA architectures and synthesis software. We used open-source CPU cores as benchmarks, and they always seemed too big to me. How small could a CPU be if you designed it around the FPGA from the start?
+In 1998 I worked with André DeHon, John Wawrzynek, Nick Weaver and David Patterson at UC Berkeley on FPGA architectures and synthesis software. We used open-source CPU cores as benchmarks, and they always seemed too big to me. How small could a CPU be if you designed it around the FPGA from the start?
 
 I carried that question around for a long time while designing time-to-digital converters and FPGAs at [cronologic](https://www.cronologic.de/). With AI as a helper, I finally had time to try the ideas one at a time and measure each result. This core is the result.
 
