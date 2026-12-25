@@ -8,7 +8,7 @@ It is a small VHDL-2008 core you can drop into a design and mostly forget about.
 
 ## Try it
 
-[Run PETit 6502 in your browser](https://petite.sulimma.de/) with Microsoft BASIC 1.1 or Contiki 2.7. The simulator clocks a WebAssembly model built from the five VHDL sources. You can also drop a compatible PET ROM onto the page. It stays in your browser.
+[Run PETit 6502 in your browser](https://petit.sulimma.de/) with Microsoft BASIC 1.1 or Contiki 2.7. The simulator clocks a WebAssembly model built from the five VHDL sources. You can also drop a compatible PET ROM onto the page. It stays in your browser.
 
 You need Python 3.8+ and Vivado 2026.1. From the repository root:
 
