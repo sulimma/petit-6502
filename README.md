@@ -2,7 +2,7 @@
 
 ![PETit 6502 — a miniature PET on an FPGA, 258 LUTs and 0 BRAMs](doc/36_social.jpg)
 
-**[Try the live VHDL hardware simulator at petit.sulimma.de](https://petit.sulimma.de/)** — not a JS emulator, but the five VHDL files synthesized via GHDL + Yosys into WebAssembly and clocked edge by edge in your browser.
+**[Try the live VHDL hardware simulator at petit.sulimma.de](https://petit.sulimma.de/)** — not a JS emulator, but a WebAssembly gate-level simulator compiled from the synthesized VHDL netlist (GHDL + Yosys + Clang) and clocked edge by edge in your browser.
 
 PETit 6502 is a complete NMOS 6502 for FPGAs that leaves your block RAM alone. The name nods to the Commodore PET of 1977, and to the French *petit*. As far as I know, it is the smallest 6502 core for an FPGA: **258 LUTs, 0 BRAMs**, 108 flip-flops, about 130 MHz on an AMD Artix UltraScale+ AU10P.
 
@@ -14,7 +14,7 @@ It is a small VHDL-2008 core you can drop into a design and mostly forget about.
 
 **[Open the live simulator at petit.sulimma.de](https://petit.sulimma.de/)**
 
-The page clocks a 14 KB WebAssembly netlist compiled directly from the [five VHDL-2008 sources](rtl/) using GHDL and Yosys, with live CPU register readout, pause, and single-cycle stepping:
+The page runs a 14 KB WebAssembly gate-level simulator compiled from the Yosys netlist of the [VHDL-2008 sources](rtl/) (via GHDL, Yosys, and Clang), with live CPU register readout, pause, and single-cycle stepping:
 
 - **Microsoft BASIC 1.1** with one-click demo snippets and interactive 40 × 25 PETSCII output.
 - **Contiki 2.7 (CTK desktop)** running a real cooperative multitasking window manager on the 258-LUT core — including **Minesweeper**, **Conway's Game of Life**, a live **6502 Hex Monitor**, integer calculator, shell (`HELP`, `PS`, `UPTIME`), and system clock.
@@ -32,7 +32,7 @@ The test boots a small program in simulation, checks six bus writes and the fina
 
 ## What you get
 
-- All 151 documented NMOS 6502 opcodes, in [five VHDL-2008 files](rtl/) with [one top-level entity](rtl/36_cpu6502_au10p.vhd).
+- All 151 documented NMOS 6502 opcodes, in [VHDL-2008 sources](rtl/) with [one top-level entity](rtl/36_cpu6502_au10p.vhd).
 - A hardwired controller. There is no microcode ROM, so every BRAM stays free for your own use.
 - 65C02-style reset: the PC loads from `$FFFC/$FFFD`, interrupts are disabled and decimal mode is cleared.
 - A single memory port with one-cycle read latency.
