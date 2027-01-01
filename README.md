@@ -2,9 +2,19 @@
 
 ![PETit 6502 — a miniature PET on an FPGA, 258 LUTs and 0 BRAMs](doc/36_social.jpg)
 
-**[Try the live VHDL hardware simulator at petit.sulimma.de](https://petit.sulimma.de/)** — not a JS emulator, but a WebAssembly gate-level simulator compiled from the synthesized VHDL netlist (GHDL + Yosys + Clang) and clocked edge by edge in your browser.
+▶ **[Try the synthesized VHDL netlist live in your browser at 6502.fpga.de](https://6502.fpga.de/)** — not a JS emulator, but a WebAssembly gate-level simulator compiled from the synthesized VHDL netlist (GHDL + Yosys + Clang), clocked edge by edge with live CPU registers and a digital bus/FSM waveform viewer.
 
 PETit 6502 is a complete NMOS 6502 for FPGAs that leaves your block RAM alone. The name nods to the Commodore PET of 1977, and to the French *petit*. As far as I know, it is the smallest 6502 core for an FPGA: **258 LUTs, 0 BRAMs**, 108 flip-flops, about 130 MHz on an AMD Artix UltraScale+ AU10P.
+
+| Core | FPGA (LUT6) | LUTs | FF | BRAM | Clock & evidence | Source |
+| --- | --- | ---: | ---: | ---: | --- | --- |
+| **PETit 6502 (rev. 36)** | Artix UltraScale+ AU10P | **258** *(250 + 8 LUTRAM)* | **108** | **0** | **130.2 MHz** *(own post-route OOC est., Vivado 2026.1)* | [Implementation](doc/implementation.md) |
+| **MCL65** | Spartan-7 | 252 | 269 | 2 | — *(published, microcoded)* | [Published](doc/cores.md) |
+| **MJoergen/65c02** | Artix-7 | 445 | 106 | 3 | 25 MHz *(published, in operation)* | [Published](doc/cores.md) |
+| **T65** | Kintex-7 −3 | 575 | — | — | 291 MHz Fmax *(published, ISE 14.7)* | [Published](doc/cores.md) |
+| **R6502_TC** | Kintex-7 −3 | 1,678 | — | — | 159 MHz Fmax *(published, ISE 14.7)* | [Published](doc/cores.md) |
+
+*Numbers span different FPGA families, tools, and scopes (own post-route OOC measurement vs. published reports); see [doc/cores.md](doc/cores.md) for full details and additional cores.*
 
 It is a small VHDL-2008 core you can drop into a design and mostly forget about. The CPU needs one external memory port, shared by code and data, and nothing else. That makes it a good fit for a tiny controller next to something bigger, for retro projects, or for teaching how a CPU works from the inside.
 
@@ -12,9 +22,9 @@ It is a small VHDL-2008 core you can drop into a design and mostly forget about.
 
 ### In your browser
 
-**[Open the live simulator at petit.sulimma.de](https://petit.sulimma.de/)**
+▶ **[Open the live simulator at 6502.fpga.de](https://6502.fpga.de/)**
 
-The page runs a 14 KB WebAssembly gate-level simulator compiled from the Yosys netlist of the [VHDL-2008 sources](rtl/) (via GHDL, Yosys, and Clang), with live CPU register readout, pause, and single-cycle stepping:
+The page runs a 14 KB WebAssembly gate-level simulator compiled from the Yosys netlist of the [VHDL-2008 sources](rtl/) (via GHDL, Yosys, and Clang), with live CPU register readout, pause, single-cycle stepping, and a **Live Bus & Core Waveform** viewer (`CLK`, `SYNC`, `WRITE`, `ADDR`, `DATA` with opcode decoding, VHDL FSM `STATE`, toggleable register traces, and local `.vcd` export):
 
 - **Microsoft BASIC 1.1** with one-click demo snippets and interactive 40 × 25 PETSCII output.
 - **Contiki 2.7 (CTK desktop)** running a real cooperative multitasking window manager on the 258-LUT core — including **Minesweeper**, **Conway's Game of Life**, a live **6502 Hex Monitor**, integer calculator, shell (`HELP`, `PS`, `UPTIME`), and system clock.
@@ -51,7 +61,7 @@ A word of warning: all this optimizing has made the source particularly ugly. I 
 
 ## Where it comes from
 
-In 1998 I worked with André DeHon, John Wawrzynek, Nick Weaver and David Patterson at UC Berkeley on FPGA architectures and synthesis software. We used open-source CPU cores as benchmarks, and they always seemed too big to me. How small could a CPU be if you designed it around the FPGA from the start?
+In 1998 I worked with Dave Patterson and John Wawrzynek at UC Berkeley on FPGA architectures and synthesis software. We used open-source CPU cores as benchmarks, and they always seemed too big to me. How small could a CPU be if you designed it around the FPGA from the start?
 
 I carried that question around for a long time while designing time-to-digital converters and FPGAs at [cronologic](https://www.cronologic.de/). With AI as a helper, I finally had time to try the ideas one at a time and measure each result. This core is the result.
 
